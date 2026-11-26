@@ -1,0 +1,183 @@
+{
+  "name": "00 webhook practice",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bakery-test",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -16,
+        -16
+      ],
+      "id": "8f1769bd-ffd7-4e0d-9f4a-997c3736a11c",
+      "name": "Webhook",
+      "webhookId": "26a7d216-8abf-4eea-a1c7-9d51d33874ef"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "91566270-dc39-4ed6-97ce-0f6228954617",
+              "name": "email_from",
+              "value": "={{ $json.body.from }}",
+              "type": "string"
+            },
+            {
+              "id": "fd9111e9-5ae0-4702-8643-a99ae30ad90d",
+              "name": "email_text",
+              "value": "={{ $json.body.text }}",
+              "type": "string"
+            },
+            {
+              "id": "c11e18dc-3729-43c7-94a2-3174213f1749",
+              "name": "received_at",
+              "value": "={{ $now }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        208,
+        -16
+      ],
+      "id": "23c97adc-1680-482b-a7ae-c8a49f43ea17",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "38c440ae-1371-4c3b-a223-e08a157031f2",
+              "leftValue": "={{ $json.email_text }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        432,
+        -16
+      ],
+      "id": "9e0e1ed0-6809-4d7a-9131-857dd51e6edd",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const text = $json.email_text.trim();\nreturn {json: { ...$json, email_text: text, word_count: text.split(/\\s+/).length}};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        656,
+        -112
+      ],
+      "id": "f4a13ce6-fc7b-4487-842a-5eae0110a04d",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ebc35bea-dee2-402f-9f0a-4d36fbc974bc",
+              "name": "status",
+              "value": "rejected: missing text",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        656,
+        80
+      ],
+      "id": "60c444aa-9dde-4cc3-83c3-84ec21ed5dee",
+      "name": "Reject empty email"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject empty email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "17cf2e16-170e-4c57-adf5-6529348e0cec",
+  "meta": {
+    "instanceId": "8e12c82266b5838cb05efccd0a1d10696b6ff6eebb543a75e73cececd26090c2"
+  },
+  "nodeGroups": [],
+  "id": "HEqXGbh2F5lZxusP",
+  "tags": []
+}
