@@ -113,6 +113,7 @@
             }
           ]
         },
+        "includeOtherFields": true,
         "options": {}
       },
       "type": "n8n-nodes-base.set",
@@ -171,9 +172,13 @@
   "active": false,
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate"
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Manila",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
   },
-  "versionId": "17cf2e16-170e-4c57-adf5-6529348e0cec",
+  "versionId": "aef95662-f0ea-4ac9-bd0e-66379fa3fa4d",
   "meta": {
     "instanceId": "8e12c82266b5838cb05efccd0a1d10696b6ff6eebb543a75e73cececd26090c2"
   },
